@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rahul Sir</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:cursive;
+}
+
+/* title */
+
+.title{
+position:absolute;
+text-align:center;
+color:white;
+font-size:clamp(32px,8vw,60px);
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff4d6d,
+0 0 40px #ff4d6d;
+z-index:10;
+padding:20px;
+}
+
+/* next button */
+
+.next-btn{
+position:absolute;
+bottom:12%;
+padding:12px 35px;
+font-size:clamp(16px,4vw,20px);
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+color:white;
+cursor:pointer;
+z-index:10;
+box-shadow:0 0 15px rgba(255,255,255,0.5);
+transition:0.3s;
+}
+
+.next-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px rgba(255,255,255,0.9);
+}
+
+/* canvas */
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="title">
+Happy Birthday<br>
+Rahul Sir
+</div>
+
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+function nextPage(){
+window.location.href="index_6.html"
+}
+
+const canvas = document.getElementById("fireworks")
+const ctx = canvas.getContext("2d")
+
+function resizeCanvas(){
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+}
+
+resizeCanvas()
+window.addEventListener("resize",resizeCanvas)
+
+let particles=[]
+
+function createFirework(){
+
+let x=Math.random()*canvas.width
+let y=Math.random()*canvas.height/2
+
+for(let i=0;i<60;i++){
+
+particles.push({
+x:x,
+y:y,
+speedX:(Math.random()-0.5)*6,
+speedY:(Math.random()-0.5)*6,
+life:100
+})
+
+}
+
+}
+
+function animate(){
+
+ctx.fillStyle="rgba(0,0,0,0.2)"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+particles.forEach((p,index)=>{
+
+p.x+=p.speedX
+p.y+=p.speedY
+p.life--
+
+ctx.beginPath()
+ctx.arc(p.x,p.y,2,0,Math.PI*2)
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)"
+ctx.fill()
+
+if(p.life<=0){
+particles.splice(index,1)
+}
+
+})
+
+requestAnimationFrame(animate)
+
+}
+
+setInterval(createFirework,800)
+
+animate()
+
+</script>
+
+</body>
+</html>

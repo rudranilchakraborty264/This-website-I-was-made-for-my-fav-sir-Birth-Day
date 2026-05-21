@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Final Message</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#141e30,#243b55);
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+#typing{
+font-size:22px;
+line-height:40px;
+max-width:90%;
+}
+
+/* cursor */
+
+.cursor{
+display:inline-block;
+width:3px;
+background:white;
+margin-left:5px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1}
+50%{opacity:0}
+100%{opacity:1}
+}
+
+/* signature */
+
+.signature{
+position:absolute;
+bottom:10px;
+right:15px;
+font-family:cursive;
+font-size:12px;
+color:#ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="typing"></div>
+
+<div class="signature">
+Created by Rudranil
+</div>
+
+<script>
+
+const lines = [
+"For Rahul Sir,",
+"You are the best sir in my life.",
+"From Rudranil.",
+"May this year bring you happiness and success."
+]
+
+let lineIndex = 0
+let charIndex = 0
+
+function typeLine(){
+
+if(lineIndex < lines.length){
+
+let currentLine = lines[lineIndex]
+
+if(charIndex < currentLine.length){
+
+document.getElementById("typing").innerHTML += currentLine.charAt(charIndex)
+
+charIndex++
+
+setTimeout(typeLine,50)
+
+}
+else{
+
+document.getElementById("typing").innerHTML += "<br>"
+
+lineIndex++
+charIndex=0
+
+setTimeout(typeLine,500)
+
+}
+
+}
+
+}
+
+typeLine()
+
+</script>
+
+</body>
+</html>

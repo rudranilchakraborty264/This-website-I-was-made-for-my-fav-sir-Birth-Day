@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Cake</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+font-family:Arial;
+color:white;
+overflow:hidden;
+}
+
+/* clock */
+
+#clock{
+font-size:38px;
+background:#020617;
+padding:12px 30px;
+border-radius:12px;
+box-shadow:0 0 15px cyan;
+margin-bottom:90px;   /* clock upar ho gaya */
+margin-top:-40px;
+}
+
+/* cake */
+
+.cake{
+width:300px;
+height:140px;
+background:repeating-linear-gradient(
+45deg,
+#ff6b81,
+#ff6b81 10px,
+#ff8fa3 10px,
+#ff8fa3 20px
+);
+border-radius:20px;
+position:relative;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* top cream */
+
+.cake::before{
+content:"";
+position:absolute;
+top:-30px;
+width:100%;
+height:40px;
+background:#ffd6e0;
+border-radius:20px;
+}
+
+/* candle */
+
+.candle{
+width:10px;
+height:40px;
+background:white;
+position:absolute;
+top:-70px;
+border-radius:3px;
+}
+
+/* flame */
+
+.flame{
+width:12px;
+height:18px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-20px;
+left:-1px;
+box-shadow:0 0 12px yellow;
+animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+/* hide flame */
+
+.off{
+display:none;
+}
+
+/* next button */
+
+.next-btn{
+margin-top:60px;
+padding:12px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00f2fe,#4facfe);
+color:white;
+cursor:pointer;
+box-shadow:0 0 15px #00f2fe;
+transition:0.3s;
+}
+
+.next-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px #00f2fe;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="clock">11:55</div>
+
+<div class="cake" id="cake">
+
+<!-- candles -->
+
+<div class="candle" style="left:20px"><div class="flame"></div></div>
+<div class="candle" style="left:50px"><div class="flame"></div></div>
+<div class="candle" style="left:80px"><div class="flame"></div></div>
+<div class="candle" style="left:110px"><div class="flame"></div></div>
+<div class="candle" style="left:140px"><div class="flame"></div></div>
+<div class="candle" style="left:170px"><div class="flame"></div></div>
+<div class="candle" style="left:200px"><div class="flame"></div></div>
+<div class="candle" style="left:230px"><div class="flame"></div></div>
+<div class="candle" style="left:260px"><div class="flame"></div></div>
+<div class="candle" style="left:120px"><div class="flame"></div></div>
+
+</div>
+
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+
+<script>
+
+let time = 5
+let clock = document.getElementById("clock")
+let flames = document.querySelectorAll(".flame")
+
+let timer = setInterval(()=>{
+
+time--
+
+clock.innerText = "11:" + (55 + (5-time))
+
+if(time<=0){
+
+clock.innerText="12:00 AM"
+
+flames.forEach(f=>{
+f.classList.add("off")
+})
+
+clearInterval(timer)
+
+}
+
+},1000)
+
+function nextPage(){
+window.location.href="index_3.html"
+}
+
+</script>
+
+</body>
+</html>
